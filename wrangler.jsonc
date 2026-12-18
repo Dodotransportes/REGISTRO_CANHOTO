@@ -1,0 +1,32 @@
+{
+  // Configuração do app para Cloudflare Pages + Functions + D1 + R2 + Workers AI
+  "name": "transportador-app",
+  "compatibility_date": "2026-06-01",
+  "pages_build_output_dir": "dist",
+
+  // Banco de dados (crie com: npx wrangler d1 create transportador-db e cole o id abaixo)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "transportador-db",
+      "database_id": "SUBSTITUA_PELO_ID_DO_D1"
+    }
+  ],
+
+  // Armazenamento das fotos (crie com: npx wrangler r2 bucket create transportador-fotos)
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "transportador-fotos"
+    }
+  ],
+
+  // Workers AI usado para ler as fotos de notas fiscais / canhotos (OCR automático)
+  "ai": {
+    "binding": "AI"
+  },
+
+  "vars": {
+    "AI_MODEL": "@cf/meta/llama-3.2-11b-vision-instruct"
+  }
+}
